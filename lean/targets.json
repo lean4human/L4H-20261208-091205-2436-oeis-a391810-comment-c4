@@ -24,6 +24,30 @@
           "value": "该公式用行下标的二次式精确给出从 $n=3$ 起每一行的 $x^{-3}$ 系数。"
         }
       },
+      "review": {
+        "boundary_cases": "The row begins at n=1. For (C.4) the first eligible row is n=3, with bound 4 and T(3,3)=2. The j=0 term is zero. The j=−(n+1) term contributes −1 at exponent zero.",
+        "correspondence": {
+          "conclusion": "T(n,3) equals n(n−3)/2+2 in exact rational arithmetic.",
+          "correspondence": "HahnSeries.single j 1 gives x^j, the exponent n+j has type ℤ, and finsum adds precisely the finite set of contributions at −k. Nat bounds correspond to the original positive integer bounds.",
+          "definitions": "T(n,k) is the x^(−k) coefficient at zero of the sum over all j∈ℤ of x^j(1−x^j)^(n+j). Negative integer powers are interpreted using inverses in ℚ((x)).",
+          "hypotheses": "The row definition has n≥1 and k≥0. The original clause fixes k=3 and quantifies over all integers n≥3.",
+          "reviewer": "site-review-WLAAKsElmjqfZe0i3zj4e-MZsRQwUdyMYSb-vVRnHs8",
+          "scope": "The target is the single formula (C.4). Formulas (2)–(6), the other column and endpoint formulas, and the two claims in (C.11) have their own source clauses.",
+          "source_statement": "OEIS A391810, revision 39, COMMENTS (C.4), “T(n,3) = n*(n-3)/2 + 2 for n >= 3.” Revision 2 identifies Hanna as the proposer. NAME and Formula (1) specify the Laurent expansion."
+        },
+        "dependencies": "The target uses Mathlib's LaurentSeries and Hahn summation modules. The proof uses the fifth conjunct of the pinned divisor_formula together with coeff_hsum.",
+        "domains": "Row and column indices are nonnegative integers, the bilateral summation index and Laurent exponents are integers, and coefficient arithmetic is rational.",
+        "evidence": {
+          "audit_sha256": "213a13729019affdc6395f665ab9018ddf93ce1f9939ca6347ed72b248d514ad",
+          "owner_pull_request": 1,
+          "proposal_sha256": "714e3b839daaefa20f745fcdec085dec9605fbfbf2a90938c3bb0536ef03e3c4"
+        },
+        "nonvacuity": "Each n≥3 has column 3 within the displayed bound. Coefficient_finite proves the finite support of each coefficient sum and family supplies a well-defined Hahn sum.",
+        "preparer": "site-publication-f7846a7f248b59ae1b781df9e4eb425f375b1b9a",
+        "reviewer": "site-review-WLAAKsElmjqfZe0i3zj4e-MZsRQwUdyMYSb-vVRnHs8",
+        "source_sha256": "24bd276bfd8a6b254b7afa5974ce8fcf8f237699dc29ddb63d5332ce1ed13189",
+        "target_digest": "39082e24105eff1bfdefb5c2823b96fedc1b7ee0dd9c2e073819ad3961f8e70d"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "f7846a7f248b59ae1b781df9e4eb425f375b1b9a",
         "sha256": "24bd276bfd8a6b254b7afa5974ce8fcf8f237699dc29ddb63d5332ce1ed13189"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "39082e24105eff1bfdefb5c2823b96fedc1b7ee0dd9c2e073819ad3961f8e70d"
     }
   }
