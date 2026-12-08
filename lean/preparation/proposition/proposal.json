@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j}",
+      "id": "bilateral-laurent-sum",
+      "lean_fragment": "∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,k)=[x^{-k}]S_n(x).",
+      "id": "coefficient-index",
+      "lean_fragment": ".coeff (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(n,3)=\\frac{n(n-3)}{2}+2\\qquad(n\\ge 3).",
+      "id": "range-and-identity",
+      "lean_fragment": "∀ n : ℕ, 3 ≤ n → T n 3 = (n : ℚ) * ((n : ℚ) - 3) / 2 + 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f7846a7f248b59ae1b781df9e4eb425f375b1b9a",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses (C.4) as an exact rational identity for every n ≥ 3 using the original integer-indexed Laurent summands.",
+      "credit": "Paul D. Hanna added (C.4) to OEIS A391810 on December 21, 2025. Haobo Ma and Wenlin Zhang proved it in version 4, Corollary 2, pp. 3–4. TrureTuring's divisor_formula formalizes the full equality at the pinned revision.",
+      "motivation": "The A391810 triangle records the nonpositive coefficients of a bilateral formal Laurent series. A closed formula for its fourth column gives the exact coefficient of x raised to −3 in each row where (C.4) applies.",
+      "statement": "For each integer $n\\ge 1$ and integer $k\\ge 0$, define $T(n,k)$ using the formal Laurent expansion at $x=0$ over $\\mathbb Q$.\n\n$$S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).$$\n\nThe sum runs over all integers $j$, and a negative power denotes an inverse power in $\\mathbb Q((x))$. The $j=0$ summand is zero. Each coefficient of $S_n$ is a finite sum of contributions. For the nonpositive powers, set $y=x^{-1}$. The terms with $j=-h$ for $1\\le h\\le n$ give the polynomial summands below, and $j=-(n+1)$ contributes the constant $-1$ to this part. The other indices contribute only to positive powers or are zero.\n\n$$P_n(y)=-1+\\sum_{h=1}^{n}y^h(1-y^h)^{n-h},\\qquad T(n,k)=[y^k]P_n(y).$$\n\nThe finite row displays these integer coefficients for $0\\le k\\le B_n=\\lfloor(n+1)/2\\rfloor^2$. They vanish for $k>B_n$. The OEIS table linked in the entry lists the first 50 such rows.\n\nHanna’s conjecture (C.4) asserts the following identity.\n\n$$T(n,3)=\\frac{n(n-3)}{2}+2\\qquad(n\\ge 3).$$",
+      "title": "Hanna’s OEIS A391810 (C.4) on the Laurent coefficient T(n,3)"
+    },
+    "zh": {
+      "contribution": "冻结目标用原定义中遍历整数的 Laurent 求和项表示系数，并对每个 n ≥ 3 陈述 (C.4) 的有理数恒等式。",
+      "credit": "Paul D. Hanna 于 2025 年 12 月 21 日在 OEIS A391810 加入 (C.4)。Haobo Ma 和 Wenlin Zhang 在第 4 版第 3–4 页推论 2 证明此式。固定版本的 TrureTuring 声明 divisor_formula 形式化了完整等式。",
+      "motivation": "A391810 三角形逐行列出一个双边形式 Laurent 级数的非正次幂系数。(C.4) 给出适用行中第四列即指数为 −3 的精确系数。",
+      "statement": "对于每个整数 $n\\ge 1$ 和整数 $k\\ge 0$，在 $\\mathbb Q$ 上取 $x=0$ 处的形式 Laurent 展开，定义 $T(n,k)$。\n\n$$S_n(x)=\\sum_{j\\in\\mathbb Z}x^j(1-x^j)^{n+j},\\qquad T(n,k)=[x^{-k}]S_n(x).$$\n\n求和下标 $j$ 遍历所有整数。指数为负时，在 $\\mathbb Q((x))$ 中取逆元的相应幂。$j=0$ 的求和项为零。$S_n$ 的每个系数都只有有限多个求和项贡献。对非正次幂部分，令 $y=x^{-1}$。$j=-h$ 且 $1\\le h\\le n$ 的项给出下式中的多项式项，$j=-(n+1)$ 对这部分贡献常数 $-1$，其余下标只贡献正次幂或给出零项。\n\n$$P_n(y)=-1+\\sum_{h=1}^{n}y^h(1-y^h)^{n-h},\\qquad T(n,k)=[y^k]P_n(y).$$\n\n有限行列出 $0\\le k\\le B_n=\\lfloor(n+1)/2\\rfloor^2$ 的这些整数系数。当 $k>B_n$ 时，系数为零。条目链接的 OEIS 数据表列出前 50 行。\n\nHanna 的猜想 (C.4) 给出如下恒等式。\n\n$$T(n,3)=\\frac{n(n-3)}{2}+2\\qquad(n\\ge 3).$$",
+      "title": "Hanna 的 OEIS A391810 猜想 (C.4) 与 Laurent 系数 T(n,3)"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-091205-2436-oeis-a391810-comment-c4",
+  "review_scope": {
+    "boundary_cases": "The row begins at n=1. For (C.4) the first eligible row is n=3, with bound 4 and T(3,3)=2. The j=0 term is zero. The j=−(n+1) term contributes −1 at exponent zero.",
+    "correspondence": {
+      "conclusion": "T(n,3) equals n(n−3)/2+2 in exact rational arithmetic.",
+      "correspondence": "HahnSeries.single j 1 gives x^j, the exponent n+j has type ℤ, and finsum adds precisely the finite set of contributions at −k. Nat bounds correspond to the original positive integer bounds.",
+      "definitions": "T(n,k) is the x^(−k) coefficient at zero of the sum over all j∈ℤ of x^j(1−x^j)^(n+j). Negative integer powers are interpreted using inverses in ℚ((x)).",
+      "hypotheses": "The row definition has n≥1 and k≥0. The original clause fixes k=3 and quantifies over all integers n≥3.",
+      "reviewer": "site-review-WLAAKsElmjqfZe0i3zj4e-MZsRQwUdyMYSb-vVRnHs8",
+      "scope": "The target is the single formula (C.4). Formulas (2)–(6), the other column and endpoint formulas, and the two claims in (C.11) have their own source clauses.",
+      "source_statement": "OEIS A391810, revision 39, COMMENTS (C.4), “T(n,3) = n*(n-3)/2 + 2 for n >= 3.” Revision 2 identifies Hanna as the proposer. NAME and Formula (1) specify the Laurent expansion."
+    },
+    "dependencies": "The target uses Mathlib's LaurentSeries and Hahn summation modules. The proof uses the fifth conjunct of the pinned divisor_formula together with coeff_hsum.",
+    "domains": "Row and column indices are nonnegative integers, the bilateral summation index and Laurent exponents are integers, and coefficient arithmetic is rational.",
+    "nonvacuity": "Each n≥3 has column 3 within the displayed bound. Coefficient_finite proves the finite support of each coefficient sum and family supplies a well-defined Hahn sum.",
+    "preparer": "site-publication-f7846a7f248b59ae1b781df9e4eb425f375b1b9a",
+    "reviewer": "site-review-WLAAKsElmjqfZe0i3zj4e-MZsRQwUdyMYSb-vVRnHs8",
+    "source_sha256": "24bd276bfd8a6b254b7afa5974ce8fcf8f237699dc29ddb63d5332ce1ed13189",
+    "target_digest": "39082e24105eff1bfdefb5c2823b96fedc1b7ee0dd9c2e073819ad3961f8e70d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A391810, COMMENTS (%C), (C.4), “T(n,3) = n*(n-3)/2 + 2 for n >= 3.” NAME (%N) and FORMULA (%F) (1) define the row. Revision 2 introduced (C.4) on December 21, 2025.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna proposed (C.4) on December 21, 2025. Haobo Ma and Wenlin Zhang proved it in Corollary 2, p. 3, of their version 4 note, exact-version DOI 10.5281/zenodo.23885969. The fifth conjunct of TrureTuring’s D5.S3.ArithSums.HannaLaurentDivisorFormula.divisor_formula at 319003fd4fb142c40fd66dcc33ac1295944461b1 formalizes the same identity for all n ≥ 3.",
+    "revision": "f7846a7f248b59ae1b781df9e4eb425f375b1b9a",
+    "sha256": "24bd276bfd8a6b254b7afa5974ce8fcf8f237699dc29ddb63d5332ce1ed13189"
+  },
+  "source_digest": "24bd276bfd8a6b254b7afa5974ce8fcf8f237699dc29ddb63d5332ce1ed13189",
+  "sources": {
+    "README.md": {
+      "sha256": "24bd276bfd8a6b254b7afa5974ce8fcf8f237699dc29ddb63d5332ce1ed13189"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.LaurentSeries\nimport Mathlib.RingTheory.HahnSeries.Summable\n\nopen scoped BigOperators\n\n/-- OEIS A391810, COMMENT (C.4). Take the coefficient of the bilateral Laurent\nsum by adding the finitely many contributions at the specified degree. -/\ndef wishpool_target_prop : Prop :=\n  let monomial (j : ℤ) : LaurentSeries ℚ := HahnSeries.single j 1\n  let T (n k : ℕ) : ℚ :=\n    ∑ᶠ j : ℤ, (monomial j * (1 - monomial j) ^ ((n : ℤ) + j)).coeff (-(k : ℤ))\n  ∀ n : ℕ, 3 ≤ n → T n 3 = (n : ℚ) * ((n : ℚ) - 3) / 2 + 2\n",
+    "state": "preparing",
+    "target_digest": "39082e24105eff1bfdefb5c2823b96fedc1b7ee0dd9c2e073819ad3961f8e70d"
+  },
+  "target_id": "proposition"
+}

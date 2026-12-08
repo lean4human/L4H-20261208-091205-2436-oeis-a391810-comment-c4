@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The j=0 term vanishes. For j=−(n+1) the nonpositive part is the constant −1.",
+      "clause": "bilateral-laurent-sum",
+      "conclusion": "For every specified coefficient the finsum represents the coefficientwise bilateral sum.",
+      "definitions": "The Hahn monomial of coefficient one at exponent j is x^j. Lean uses an integer power for n+j in the rational Laurent field.",
+      "dependencies": "The two Mathlib imports provide LaurentSeries, integer powers and Hahn summability. At the fixed TrureTuring revision, coefficient_finite and coeff_hsum justify the coefficient interpretation.",
+      "hypotheses": "The row is defined for n ≥ 1, and the target only uses n ≥ 3.",
+      "nonvacuity": "The least exponents for j>0 and j=−h are j and h(h−n−1), respectively. They give a uniform lower bound and finite coefficient support.",
+      "quantifiers": "The outer index j ranges over all integers.",
+      "scope_and_credit": "Hanna's definition in NAME and Formula (1) uses the full bilateral sum. Ma and Zhang establish summability in Lemma 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the row bound is 4 and the coefficient at exponent −3 is 2.",
+      "clause": "coefficient-index",
+      "conclusion": "T(n,3) is the original coefficient of x raised to −3.",
+      "definitions": "The coefficient has exponent −k, with k coerced to ℤ before negation.",
+      "dependencies": "TrureTuring's series_coefficient and row_degree implement the finite polynomial correspondence and support bound.",
+      "hypotheses": "The row starts at k=0 and includes k≤floor((n+1)/2)^2. For n≥3 column 3 lies in the row.",
+      "nonvacuity": "The finite polynomial has degree at most the printed bound and computes the same rational coefficients via an integer coefficient cast.",
+      "quantifiers": "The row column k is a nonnegative integer. Clause (C.4) fixes it at 3.",
+      "scope_and_credit": "The coefficient convention is Hanna's Formula (1). The inverse-variable polynomial is Ma and Zhang's Lemma 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=3 the claimed value is 2. The factor n(n−3) is even for every n in the range.",
+      "clause": "range-and-identity",
+      "conclusion": "The right-hand side is n(n−3)/2+2, with rational subtraction, multiplication and division.",
+      "definitions": "The target compares an exact Laurent coefficient in ℚ with an exact rational expression.",
+      "dependencies": "The fifth conjunct of divisor_formula at 319003fd4fb142c40fd66dcc33ac1295944461b1 gives the equality after rewriting coeff_hsum.",
+      "hypotheses": "The clause starts at n=3 and has no other restriction on n.",
+      "nonvacuity": "The assumption holds at n=3 and for all larger n. The full-domain identity follows by summing the divisor terms at 1 and 3.",
+      "quantifiers": "Every integer n ≥ 3 is represented by exactly one natural n with 3 ≤ n.",
+      "scope_and_credit": "Paul D. Hanna added (C.4) in revision 2 on December 21, 2025 and revision 39 retains it. Ma and Zhang's version 4, Corollary 2, proves the full clause.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "714e3b839daaefa20f745fcdec085dec9605fbfbf2a90938c3bb0536ef03e3c4",
+  "repository": "lean4human/L4H-20261208-091205-2436-oeis-a391810-comment-c4",
+  "reviewer_operation": "site-review-WLAAKsElmjqfZe0i3zj4e-MZsRQwUdyMYSb-vVRnHs8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed revision 39 of OEIS A391810 contains the exact clause (C.4) with lower bound n≥3. Its NAME, the row-bound COMMENT and Formula (1) identify the Laurent series and column meaning. The version 4 note, DOI 10.5281/zenodo.23885969, Lemma 1 gives coefficient finiteness and the inverse-variable polynomial, and Corollary 2 computes the coefficient as binomial(n−1,2)+1. The frozen manuscript and Lean target include the full formula with the original bilateral index, coefficient sign and quantifier. The author history gives Hanna's insertion in revision 2. The written proof and formal theorem are credited in the publication.",
+  "source_digest": "24bd276bfd8a6b254b7afa5974ce8fcf8f237699dc29ddb63d5332ce1ed13189",
+  "target_id": "proposition"
+}
